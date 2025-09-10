@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>Student Result Portal</h1>
+            </div>
+            <div class="user-info">
+                <img src="https://ui-avatars.com/api/?name=Teacher+User&background=0D8ABC&color=fff" alt="User">
+                <span>Welcome, Teacher</span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="dashboard-header">
+                <div class="form-group">
+                    <label for="class-select">Select Class</label>
+                    <select id="class-select">
+                        <option value="10thA">10th (A)</option>
+                        <option value="10thB">10th (B)</option>
+                        <option value="10thC">10th (C)</option>
+                        <option value="10thD">10th (D)</option>
+                        <option value="10thE">10th (E)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="subject-section" class="section">
+                <h3>Subjects</h3>
+                <div class="subject-grid" id="subject-grid">
+                    </div>
+            </div>
+
+            <div class="search-container">
+                <h3>Result Search</h3>
+                <form id="search-form" class="search-form">
+                    <div class="form-group">
+                        <label for="roll-number">Roll Number</label>
+                        <input type="number" id="roll-number" placeholder="Enter Roll Number">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject" disabled>
+                            <option value="">Select Subject</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="test">Test</label>
+                        <select id="test" disabled>
+                            <option value="">Select Test</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search"></i> Search Result
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="result-display" style="display: none;">
+                <div id="student-info" class="student-info">
+                    <img src="" alt="Student" class="student-avatar" id="student-avatar">
+                    <div class="student-details">
+                        <h3 id="student-name"></h3>
+                        <p>Roll Number: <strong id="student-roll"></strong></p>
+                        <p>Class: <strong id="student-class"></strong></p>
+                        <p>Parent: <strong id="student-parent"></strong></p>
+                    </div>
+                </div>
+
+                <div id="result-container" class="result-container">
+                    <div class="result-header">
+                        <h3>Student Result</h3>
+                        <button class="btn btn-secondary" onclick="window.print()">
+                            <i class="fas fa-print"></i> Print Result
+                        </button>
+                    </div>
+                    <div class="result-details">
+                        <div class="detail-card">
+                            <div class="detail-label">Subject</div>
+                            <div class="detail-value" id="result-subject"></div>
+                            <div class="detail-meta">Test <span id="result-test"></span></div>
+                        </div>
+                        <div class="detail-card">
+                            <div class="detail-label">Marks Obtained</div>
+                            <div class="detail-value" id="result-marks"></div>
+                            <div class="detail-meta">Out of <span id="result-total"></span></div>
+                        </div>
+                        <div class="detail-card">
+                            <div class="detail-label">Percentage</div>
+                            <div class="detail-value" id="result-percentage"></div>
+                            <div class="detail-meta">Performance</div>
+                        </div>
+                        <div class="detail-card">
+                            <div class="detail-label">Status</div>
+                            <div class="detail-value" id="result-status"></div>
+                            <div class="detail-meta">Result</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="message-container" class="message-container"></div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Student Result Portal for G.H.S.S Rajana | Created by Najaf</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
